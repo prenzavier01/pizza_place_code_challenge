@@ -1,0 +1,89 @@
+<div nz-row>
+  <div nz-col nzFlex="1" class="pr-1">
+    <div class="text-center rounded-lg border-2 border-green-800 flex">
+      <div nz-col nzFlex="1" class="text-md font-bold py-3 bg-green-800 text-white flex items-stretch justify-center">
+        <span class="material-symbols-outlined !text-6xl self-center">money_bag</span>
+      </div>
+      <div nz-col nzFlex="2" class="text-green-800 py-4">
+        <div class="!text-4xl font-bold ">{{(counts?.totalRevenueCount || 0) | currencyPipe}}</div>
+        <div class="text-md">Total Revenue</div>
+      </div>
+    </div>
+  </div>
+  <div nz-col nzFlex="1" class="pr-1">
+    <div class="text-center rounded-lg border-2 border-amber-800 flex">
+      <div nz-col nzFlex="1" class="text-md font-bold py-3 bg-amber-800 text-white flex items-stretch justify-center">
+        <span class="material-symbols-outlined !text-6xl self-center">orders</span>
+      </div>
+      <div nz-col nzFlex="2" class="text-amber-800 py-4">
+        <div class="!text-4xl font-bold ">{{counts?.totalOrdersCount || 0 | number}}</div>
+        <div class="text-md">Total Orders</div>
+      </div>
+    </div>
+  </div>
+  <div nz-col nzFlex="1" class="pr-1">
+    <div class="text-center rounded-lg border-2 border-blue-800 flex">
+      <div nz-col nzFlex="1" class="text-md font-bold py-3 bg-blue-800 text-white flex items-stretch justify-center">
+        <span class="material-symbols-outlined !text-6xl self-center">payments</span>
+      </div>
+      <div nz-col nzFlex="2" class="text-blue-800 py-4">
+        <div class="!text-4xl font-bold ">{{counts?.totalAOVCount || 0 | number}}</div>
+        <div class="text-md">Average Order Value</div>
+      </div>
+    </div>
+  </div>
+  <div nz-col nzFlex="1">
+    <div class="text-center rounded-lg border-2 border-red-800 flex">
+      <div nz-col nzFlex="1" class="text-md font-bold py-3 bg-red-800 text-white flex items-stretch justify-center">
+        <span class="material-symbols-outlined !text-6xl self-center">local_pizza</span>
+      </div>
+      <div nz-col nzFlex="2" class="text-red-800 py-4">
+        <div class="!text-4xl font-bold ">{{counts?.totalPizzaSoldCount || 0 | number}}</div>
+        <div class="text-md">Pizzas Sold</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div nz-row class="mt-3">
+  <div nz-col nzSpan="12" class="pr-1">
+    <div class="text-center rounded-lg border-2 border-slate-500 h-[350px]">
+      <div class="text-md font-bold py-3 bg-slate-500 text-white">Sales Trends</div>
+      <div class="mt-3 ml-3 flex justify-start">
+        <nz-date-picker nzMode="month" [nzFormat]="monthFormat" [(ngModel)]="currentDate" (ngModelChange)="getSalesTrends()"></nz-date-picker>
+      </div>
+      <div echarts [initOpts]="initOptions" [options]="trendOptions"></div>
+    </div>
+  </div>  
+  <div nz-col nzSpan="6" class="pr-1">
+    <div class="text-center rounded-lg border-2 border-slate-500 h-[350px]">
+      <div class="text-md font-bold py-3 bg-slate-500 text-white">Category Popularity</div>
+      <div echarts [initOpts]="initOptions" [options]="categoryPopularityOption"></div>
+    </div>
+  </div>
+  <div nz-col nzSpan="6">
+    <div class="text-center rounded-lg border-2 border-slate-500 h-[350px]">
+      <div class="text-md font-bold py-3 bg-slate-500 text-white">Size Distribution</div>
+      <div echarts [initOpts]="initOptions" [options]="sizeDistributionOption"></div>
+    </div>
+  </div>
+</div>
+<div nz-row class="mt-3">
+  <div nz-col nzSpan="12" class="pr-1">
+    <div class="text-center rounded-lg border-2 border-slate-500 h-[350px]">
+      <div class="text-md font-bold py-3 bg-slate-500 text-white">Busiest Hours</div>
+      <div echarts [initOpts]="initOptions" [options]="busiestHoursOption"></div>
+    </div>
+  </div>
+  <div nz-col nzSpan="6" class="pr-1">
+    <div class="text-center rounded-lg border-2 border-slate-500 h-[350px]">
+      <div class="text-md font-bold py-3 bg-slate-500 text-white">Top Performers</div>
+      <div echarts [initOpts]="initOptions" [options]="topOption"></div>
+    </div>
+  </div>
+  <div nz-col nzSpan="6" class="pr-1">
+    <div class="text-center rounded-lg border-2 border-slate-500 h-[350px]">
+      <div class="text-md font-bold py-3 bg-slate-500 text-white">Bottom Performers</div>
+      <div echarts [initOpts]="initOptions" [options]="bottomOption"></div>
+    </div>
+  </div>
+</div>

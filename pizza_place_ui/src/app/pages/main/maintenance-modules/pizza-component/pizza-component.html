@@ -1,0 +1,10 @@
+<app-table-component [dataSource]="dataSource" [config]="config" (emitFilter)="onFilterHeaderChange($event)"
+  (emitSort)="onSort($event)" (emitPageChange)="onPageChange($event)">
+  <app-table-columns-component name="name" value="Name"></app-table-columns-component>
+  <app-table-columns-component name="size" value="Size"></app-table-columns-component>
+  <app-table-columns-component name="price" value="Unit Price"></app-table-columns-component>
+
+  <ng-template name="price" let-data="row">
+    {{data.price | currencyPipe}}
+  </ng-template>
+</app-table-component>

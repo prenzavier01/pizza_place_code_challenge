@@ -1,0 +1,58 @@
+<nz-layout class="h-screen">
+  <nz-header class="fixed w-full top-0 z-20 !p-0 !bg-white">
+    <div nz-row class="h-16">
+      <div nz-col nzFlex="64px" class="h-16 px-3 flex justify-center">
+        <img [src]="iconLogo" alt="dlic-logo" class="{{'h-2/3'}} self-center">
+      </div>
+      <div nz-col nzFlex="auto" class="h-16 flex items-center">
+        <app-breadcrumb class="h-full flex items-stretch"></app-breadcrumb>
+      </div>
+    </div>
+    <div nz-row class="bg-primary !h-10">
+      <div nz-col nzSpan="24">
+        <ul nz-menu nzMode="horizontal" nzTheme="dark" class="w-full">
+          @for(item of sidebarMenu; track item.title){
+          @if (item.children && item.children.length > 0){
+          <li nz-submenu nzTriggerSubMenuAction="click" class="{{isSectionActive(item.url) ? 'active-link' : ''}}">
+            <span title class="ant-menu-title-content">
+              <span class="material-symbols-outlined">{{item.icon}}</span>
+              <span>{{item.title}}</span>
+            </span>
+            <ul>
+              @for (child of item.children; track child.title){
+              <li nz-menu-item class="w-full" [routerLink]="child.url"
+                class="!ps-6 {{isSectionActive(child.url) ? 'active-link' : ''}}">
+                <span class="material-symbols-outlined">{{child.icon}}</span>
+                <span>{{child.title}}</span>
+              </li>
+              }
+            </ul>
+          </li>
+          }
+          @else {
+          <li nz-menu-item [routerLink]="item.url" class="{{isSectionActive(item.url) ? 'active-link' : ''}}">
+            <span class="material-symbols-outlined">{{item.icon}}</span>
+            <span>{{item.title}}</span>
+          </li>
+          }
+          }
+        </ul>
+      </div>
+    </div>
+  </nz-header>
+  <nz-layout class="z-10">
+    <nz-content class="pt-40 pb-20 px-6 overflow-auto">
+      <router-outlet></router-outlet>
+    </nz-content>
+  </nz-layout>
+  <nz-footer class="fixed w-full bottom-0 z-20 !p-3 !bg-white">
+    <div class="w-full flex justify-between">
+      <div class="font-bold text-lg">
+        Pizza Place v{{version}}
+      </div>
+      <div class="text-lg">
+        Developed By: <span class="text-secondary">Prenzavier Austria</span>
+      </div>
+    </div>
+  </nz-footer>
+</nz-layout>

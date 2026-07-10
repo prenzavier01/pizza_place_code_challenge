@@ -1,0 +1,165 @@
+<div class="flex justify-between">
+  <div class="flex justify-start">
+    <button nz-button nzType="text" *ngIf="config.bulkActions && config.bulkActions.length > 0" nz-dropdown [nzDropdownMenu]="bulkActionMenu" nzPlacement="bottomLeft"
+      nzTrigger="click">
+      <i nz-icon nzType="interaction" nzTheme="outline"></i>
+    </button>
+  </div>
+  <div class="flex justify-end">
+    <button nz-button nzType="text" *ngIf="config.showExport" title="Export" nz-dropdown [nzDropdownMenu]="exportMenu"
+      nzPlacement="bottomRight" nzTrigger="click">
+      <i nz-icon nzType="download" nzTheme="outline"></i>
+    </button>
+  </div>
+</div>
+<div class="shadow-md">
+  <nz-table #appTable [nzShowPagination]="false" [nzFrontPagination]="false" [nzData]="_dataSource" nzSize="small">
+    <thead>
+      <tr>
+        <th *ngIf="expand"></th>
+        <ng-container *ngFor="let key of columnKeys; let i = index">
+          <th *ngIf="key === '_select'" [nzChecked]="isAllSelected() && _selection.hasValue()"
+            [nzIndeterminate]="!isAllSelected() && _selection.hasValue()" (nzCheckedChange)="masterToggle()" [nzDisabled]="isAllCheckDisabled" nzLeft
+            [nzWidth]="'5%'" class="!bg-primary !text-white">
+          </th>
+          <th *ngIf="key !== '_select' && key !== '_actions'" class="!bg-primary !text-white align-top" [nzWidth]="getColumn(key).width">
+            <div class="flex justify-between">
+              <span>{{columnKeyPairs && columnKeyPairs[key]}}</span>
+              @if (config.showSort){
+              <div class="flex justify-end"> 
+                <span class="material-symbols-outlined !text-xs cursor-pointer {{activeSort(key, 'asc') ? 'text-red-400' : ''}}" (click)="sortKey(key, 'asc')">
+                  north
+                </span>
+                <span class="material-symbols-outlined !text-xs cursor-pointer {{activeSort(key, 'desc') ? 'text-red-400' : ''}}" (click)="sortKey(key, 'desc')">
+                  south
+                </span>
+              </div>
+              }
+            </div>            
+            <div *ngIf="isSearchable(key)">
+              <app-table-filters-component [type]="getColumn(key).filter" [options]="getColumn(key).options"
+                (onFilter)="filterTableData(key, $event)"></app-table-filters-component>
+            </div>
+          </th>
+          <th *ngIf="key === '_actions'" nzRight [nzWidth]="'5%'" class="!bg-primary !text-white"></th>
+        </ng-container>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let element of appTable.data">
+        <tr>
+          <td *ngIf="expand" [nzExpand]="expandSet.has(element.id)" (nzExpandChange)="onExpandChange(element.id, $event)"></td>
+          <ng-container *ngFor="let key of columnKeys">
+            <td *ngIf="key === '_select'" [nzChecked]="_selection.isSelected(element)"
+              (nzCheckedChange)="toggleSelectRow(element)" nzLeft [nzDisabled]="element.checkDisabled"></td>
+            <td *ngIf="key !== '_select' && key !== '_actions'">
+              <span *ngIf="key !== '_select' && key !== '_actions'">
+                <span *ngIf="!isEditable(key)">
+                  <ng-template [ngTemplateOutlet]="templateObj[key] || defaultTemplate"
+                    [ngTemplateOutletContext]="{ $implicit: element[key] || '-', row: element }"></ng-template>
+                </span>
+                <span *ngIf="isEditable(key)">
+                    <input nz-input type="{{isEditable(key).type}}" [value]="isEditable(key).value"
+                      [(ngModel)]="element[key]" [disabled]="isEditable(key).disabled">
+                </span>
+              </span>
+            </td>
+            <td *ngIf="key === '_actions'" nzRight>
+              <button nz-button nzType="text" nz-dropdown [nzDropdownMenu]="singleActionMenu" [nzPlacement]="bottomRightPosition"
+                nzTrigger="click">
+                <i nz-icon nzType="menu" nzTheme="outline"></i>
+              </button>
+              <nz-dropdown-menu #singleActionMenu="nzDropdownMenu">
+                <ul nz-menu>
+                  <li nz-menu-item *ngFor="let action of config.singleActions" (click)="doSingleAction(action, element)"
+                  [ngClass]="((action === 'edit' || action === 'change status') && element.editDisabled) || (action === 'delete' && element.deleteDisabled) || (action === 'restructure' && (element.status === 'Restructured' || element.status === 'Completed' || (element.KPI === 'Current' && element.status === 'Active'))) || (action === 'renew' && element.renewDisabled) || (action ==='write SOA' && element.writtenOffDisabled) ? 'link-disabled' : ''">
+                    <button nz-button nzType="text" class="w-full" >
+                      {{ action | uppercase }}
+                    </button>
+                  </li>
+                </ul>
+              </nz-dropdown-menu>
+            </td>
+          </ng-container>
+        </tr>      
+        <tr [nzExpand]="expandSet.has(element.id)">
+          <ng-template [ngTemplateOutlet]="expand ? expand : defaultExpandedTemplate"></ng-template>
+        </tr>
+      </ng-container>
+      <tr *ngIf="footer" nzFooter>
+        <td colSpan="{{columnKeys.length}}">
+          <ng-template [ngTemplateOutlet]="footer"></ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <ng-template [ngTemplateOutlet]="paginationTemplate"></ng-template>
+</div>
+
+<ng-template #defaultTemplate let-data>
+  <span>{{data}}</span>
+</ng-template>
+
+<ng-template #defaultExpandedTemplate></ng-template>
+
+<ng-template #paginationTemplate>
+  <div nz-row class="!bg-[#f0f2f5] w-full">
+    <div nz-col nzMd="24" nzLg="24" class="!flex !justify-end p-1">
+      <button nz-button [disabled]="pageIndex == 0" nzType="text" nzSize="small"
+        class="!border !border-black !bg-white !mx-1 disabled:bg-gray-300" (click)="first()">
+        <span nz-icon class="material-symbols-outlined text-black">keyboard_double_arrow_left</span>
+      </button>
+      <button nz-button [disabled]="pageIndex == 0" nzType="text" nzSize="small"
+        class="!border !border-black !bg-white mx-1 disabled:bg-gray-300" (click)="previous()">
+        <span nz-icon class="material-symbols-outlined text-black">keyboard_arrow_left</span>
+      </button>
+      <button *ngFor="let page of pageKeys" [disabled]="pageIndex == 0 && pageIndex == pages" nz-button nzType="text"
+        nzSize="small"
+        class="!border !border-black !mx-1 !text-secondary {{((pageIndex + 1) == page ? '!bg-secondary !text-white' : '!bg-white')}}"
+        (click)="jump(page)">{{page}}</button>
+      <button nz-button [disabled]="pageIndex < 0 || (pageIndex == pages)" nzType="text" nzSize="small"
+        class="!border !border-black !bg-white !mx-1 disabled:bg-gray-300" (click)="next()">
+        <span nz-icon class="material-symbols-outlined text-black">keyboard_arrow_right</span>
+      </button>
+      <button nz-button [disabled]="pageIndex == pages" nzType="text" nzSize="small"
+        class="!border !border-black !bg-white !mx-1 disabled:bg-gray-300" (click)="last()">
+        <span nz-icon class="material-symbols-outlined text-black">keyboard_double_arrow_right</span>
+      </button>
+      <label class="mx-3">Items per page:</label>
+      <nz-select class="w-[100px]" nzSize="small" [(ngModel)]="pageSize" (ngModelChange)="changePageSize()">
+        <nz-option nzValue="10" nzLabel="10"></nz-option>
+        <nz-option nzValue="25" nzLabel="25"></nz-option>
+        <nz-option nzValue="50" nzLabel="50"></nz-option>
+        <nz-option nzValue="100" nzLabel="100"></nz-option>
+      </nz-select>
+    </div>
+  </div>
+</ng-template>
+
+<nz-dropdown-menu #bulkActionMenu="nzDropdownMenu">
+  <ul nz-menu>
+    <li nz-menu-item *ngFor="let action of config.bulkActions">
+      <button nz-button nzType="text" class="w-full" (click)="doBulkAction(action)"
+      [disabled]="!_selection.hasValue() || isAllCheckDisabled || (action === 'change status' && isAllChangeDisabled) || (action === 'delete' && isAllDeleteDisabled)">
+        {{ action | uppercase }}
+      </button>
+    </li>
+  </ul>
+</nz-dropdown-menu>
+
+<nz-dropdown-menu #exportMenu="nzDropdownMenu">
+  <ul nz-menu>
+    <li nz-menu-item>
+      <button nz-button nzType="text" (click)="exportData('xlsx')">Excel
+      </button>
+    </li>
+    <li nz-menu-item>
+      <button nz-button nzType="text" (click)="exportData('csv')">CSV
+      </button>
+    </li>
+    <li nz-menu-item>
+      <button nz-button nzType="text" (click)="exportData('pdf')">PDF
+      </button>
+    </li>
+  </ul>
+</nz-dropdown-menu>

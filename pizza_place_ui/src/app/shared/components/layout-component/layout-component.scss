@@ -1,0 +1,21 @@
+::ng-deep .ant-menu-title-content {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+}
+
+.active-link {
+  background-color: #DD3A01 !important;
+}
+::ng-deep .ant-menu-item:hover, .ant-menu-submenu-open {
+    background-color: #DD3A01 !important;
+}
+
+::ng-deep.ant-menu-item-selected {
+  background-color: #001529 !important;
+}
+
+::ng-deep.ant-menu-item-disabled {
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}

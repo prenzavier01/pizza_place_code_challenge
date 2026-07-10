@@ -1,0 +1,19 @@
+<app-table-component [dataSource]="dataSource" [config]="config" (emitFilter)="onFilterHeaderChange($event)"
+  (emitSort)="onSort($event)" (emitPageChange)="onPageChange($event)">
+  <app-table-columns-component name="date" value="Date" filter="datepicker"></app-table-columns-component>
+  <app-table-columns-component name="name" value="Name" filter="text"></app-table-columns-component>
+  <app-table-columns-component name="size" value="Size" filter="text"></app-table-columns-component>
+  <app-table-columns-component name="price" value="Unit Price" filter="number"></app-table-columns-component>
+  <app-table-columns-component name="quantity" value="Quantity" filter="number"></app-table-columns-component>
+  <app-table-columns-component name="totalAmount" value="Total Price" filter="number"></app-table-columns-component>
+
+  <ng-template name="date" let-data="row">
+    {{data.date | date: 'MMM dd, yyyy'}} {{data.time}}
+  </ng-template>
+  <ng-template name="price" let-data="row">
+    {{data.price | currencyPipe}}
+  </ng-template>
+  <ng-template name="totalAmount" let-data="row">
+    {{(data.quantity * data.price) | currencyPipe}}
+  </ng-template>
+</app-table-component>

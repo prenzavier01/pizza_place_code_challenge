@@ -1,0 +1,7 @@
+<app-table-component [dataSource]="dataSource" [config]="config" (emitFilter)="onFilterHeaderChange($event)"
+  (emitSort)="onSort($event)" (emitPageChange)="onPageChange($event)">
+  <app-table-columns-component name="name" value="Name"></app-table-columns-component>
+  <app-table-columns-component name="category" value="Category"></app-table-columns-component>
+  <app-table-columns-component name="ingredients" value="Ingredients"></app-table-columns-component>
+  <app-table-columns-component name="status" value="Status"></app-table-columns-component>
+</app-table-component>

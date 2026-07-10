@@ -1,0 +1,47 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+pizza_place_ui/dist
+pizza_place_ui/tmp
+pizza_place_ui/out-tsc
+pizza_place_ui/bazel-out
+
+# Node
+pizza_place_ui/node_modules
+pizza_place_ui/npm-debug.log
+pizza_place_ui/yarn-error.log
+
+# IDEs and editors
+pizza_place_ui/.idea/
+pizza_place_ui/.project
+pizza_place_ui/.classpath
+pizza_place_ui/.c9/
+pizza_place_ui/*.launch
+pizza_place_ui/.settings/
+pizza_place_ui/*.sublime-workspace
+
+# Visual Studio Code
+pizza_place_ui/.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+pizza_place_ui/.history/*
+
+# Miscellaneous
+pizza_place_ui/.angular/cache
+pizza_place_ui/.sass-cache/
+pizza_place_ui/connect.lock
+pizza_place_ui/coverage
+pizza_place_ui/libpeerconnection.log
+pizza_place_ui/testem.log
+pizza_place_ui/typings
+pizza_place_ui/__screenshots__/
+pizza_place_ui/.scannerwork
+
+# System files
+.DS_Store
+Thumbs.db
+
+.nyc_output

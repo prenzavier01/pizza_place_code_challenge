@@ -1,0 +1,20 @@
+<div class="w-full self-center">
+  <div class="flex justify-start">
+    @for (breadcrumb of breadcrumbs; track breadcrumb; let isLast = $last; let isFirst = $first){
+    <div class="font-bold text-lg flex align-center {{isFirst? 'first':''}} {{breadcrumb.url ? 'cursor-pointer' : ''}}" [class.last]="isLast"
+      [class.first]="isFirst || breadcrumb.url" [routerLink]="breadcrumb.url">
+      @if (!isLast){
+      <span>{{ breadcrumb.label }}</span>
+      }
+      @if (isLast){
+      <span>{{ label ? label : breadcrumb.label }}</span>
+      }
+      @if (!isLast){
+      <div class="flex mx-1 self-center">
+        <span class="material-symbols-outlined">keyboard_arrow_right</span>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>

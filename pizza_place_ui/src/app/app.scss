@@ -1,0 +1,21 @@
+/* Base styling for all loader images */
+.loader-img {
+  position: absolute;
+  top: 30%;
+  left: 45%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  height: 250px;
+  
+  /* Restructured to a fast 3-second total loop */
+  animation: rotate-forever 4s linear infinite;
+}
+
+@keyframes rotate-forever {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

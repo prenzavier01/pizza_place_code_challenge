@@ -1,0 +1,26 @@
+<nz-input-group  *ngIf="type === 'text'" nzSize="small" [nzSuffix]="inputClearTpl">
+  <input type="text" nz-input [formControl]="filterValue"/>
+</nz-input-group>
+
+<nz-input-group *ngIf="type === 'number'" nzSize="small" [nzSuffix]="inputClearTpl">
+  <input type="text" nz-input class="w-12" [formControl]="filterValue"/>
+</nz-input-group>
+<nz-date-picker *ngIf="type === 'datepicker'" nzSize="small" [(ngModel)]="datePickerValue" [nzMode]="'date'" (ngModelChange)="datePickerFilter()"></nz-date-picker>
+
+<nz-range-picker *ngIf="type === 'daterangepicker'" nzSize="small" class="w-full" [(ngModel)]="dateRangeValue" (ngModelChange)="dateEndRangeFilterChange($event)"></nz-range-picker>
+
+<nz-select *ngIf="type === 'select'" class="w-full" nzSize="small" [(ngModel)]="filterStringValue" (ngModelChange)="filter()">
+  <nz-option *ngFor="let option of options" [nzValue]="option.value" [nzLabel]="option.description"></nz-option>
+</nz-select>
+
+
+<ng-template #inputClearTpl>
+  <span
+    nz-icon
+    class="ant-input-clear-icon"
+    nzTheme="fill"
+    nzType="close-circle"
+    *ngIf="filterValue.value"
+    (click)="filterValue.setValue(null)"
+  ></span>
+</ng-template>
